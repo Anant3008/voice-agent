@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-12-29T10:03:09.555406+00:00",
+  "project": "shramii-simulation",
+  "synthetic_data": true,
+  "success": {
+    "run_id": "01a2c140-b0af-734f-bdcb-3d8d5b651cf5",
+    "url": "https://apac.smith.langchain.com/public/22f4f41d-280d-410c-bed0-9eb9ff7db093/r",
+    "name": "Shramii successful repair booking",
+    "outcome": "success",
+    "anonymous_read_verified": true
+  },
+  "failure": {
+    "run_id": "ba9ab730-9f35-4c14-9c8a-b71322c1a3e4",
+    "url": "https://apac.smith.langchain.com/public/93eb3f67-c7d7-4ca5-8f9d-5443d581a110/r",
+    "name": "Retrieve published FAQ answer",
+    "outcome": "error",
+    "anonymous_read_verified": true
+  },
+  "handoff_verification": {
+    "action": "handoff",
+    "escalation": {
+      "id": 1,
+      "reason": "The published FAQ does not answer that question. A person will follow up.",
+      "status": "open"
+    }
+  }
+}

@@ -106,4 +106,20 @@ docker compose run --rm -e LLM_PROVIDER=offline -e LANGSMITH_TRACING=false \
 - [Ten structured Hindi, English and Hinglish JSONL training pairs](data/training.jsonl)
 - [Assignment PDF](<Shramii - AI-ML Interns Assignment (1) (1).pdf>)
 
-**LangSmith evidence.** Set `LANGSMITH_TRACING=true` and your `LANGSMITH_API_KEY`. A successful confirmed call produces a *Shramii call turn* trace. For a failed retrieval trace, ask “How much will the repair cost?” and inspect *Retrieve published FAQ answer*. The retrieval raises `KnowledgeGap`, which the graph handles by creating a human case. Use the project’s run view for latency and model token usage when reported by the provider. Compose hides trace inputs and outputs by default and attaches the synthetic session ID. Hosted trace links require a configured account.
+**LangSmith evidence.** Put `LANGSMITH_API_KEY` in the ignored local `.env` file. Set `LANGSMITH_ENDPOINT` for a regional deployment and `LANGSMITH_WORKSPACE_ID` when required by your key. GCP APAC uses `https://apac.api.smith.langchain.com`. A configured Gemini, Groq or Ollama model is required for the evidence capture.
+
+- [Successful repair booking: live Gemini, FAQ, correction and confirmation](https://apac.smith.langchain.com/public/22f4f41d-280d-410c-bed0-9eb9ff7db093/r)
+- [Failed FAQ retrieval: unsupported quote raises KnowledgeGap](https://apac.smith.langchain.com/public/93eb3f67-c7d7-4ca5-8f9d-5443d581a110/r)
+- [Capture metadata and anonymous-access verification](docs/langsmith-traces.json)
+
+Reproduce the evidence with a fresh test database:
+
+```sh
+docker compose exec -T postgres createdb -U shramii shramii_traces_test
+docker compose run --rm --no-deps -v "$PWD:/app:z" \
+  -e DATABASE_URL=postgresql+psycopg://shramii:local@postgres/shramii_traces_test \
+  -e HF_HUB_OFFLINE=1 api sh -ec \
+  'alembic upgrade head && python -m scripts.capture_langsmith_traces'
+```
+
+The capture refuses the operational database and existing visits. It records a successful call with a published inspection fee, several details in one reply, a landmark correction and acceptance of an offered start. The failed trace is the real *Retrieve published FAQ answer* exception for an unsupported total repair quote. The same question is also verified through the graph to create a human case. Both public links are read back without authentication before writing `docs/langsmith-traces.json`. Capture inputs and outputs contain fictional data and are visible in the shared evidence; normal Compose tracing keeps them hidden. The helper masks configured API keys before sending traces. Use LangSmith’s run view for latency and model token usage when reported by the provider.
