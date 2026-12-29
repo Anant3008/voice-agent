@@ -1,0 +1,19 @@
+name: Dispatch integration
+on: [push, pull_request]
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build
+      - run: curl --fail --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8080/api/v1/board
+      - run: docker compose exec -T postgres createdb -U shramii shramii_test
+      - name: Migrate isolated database and run assignment suite
+        run: |
+          docker compose run --rm -e LLM_PROVIDER=offline -e DATABASE_URL=postgresql+psycopg://shramii:local@postgres/shramii_test api sh -ec 'alembic upgrade head && python -m pytest -q'
+      - if: failure()
+        run: docker compose logs --tail=80
+      - if: always()
+        run: docker compose down -v
