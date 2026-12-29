@@ -1,0 +1,10 @@
+{"input":"My fridge is leaking near Nehru Park. 2 pm please.","output":{"intent":"details","problem":"fridge is leaking","landmark":"Nehru Park","hour":14}}
+{"input":"फ्रिज ठंडा नहीं कर रहा। मंदिर के पास, सुबह नौ बजे।","output":{"intent":"details","problem":"फ्रिज ठंडा नहीं कर रहा","landmark":"मंदिर के पास","hour":9}}
+{"input":"AC se paani tapak raha hai, City Mall ke saamne, 4 pm.","output":{"intent":"details","problem":"AC se paani tapak raha hai","landmark":"City Mall ke saamne","hour":16}}
+{"input":"The washer stops mid-cycle.","output":{"intent":"details","problem":"washer stops mid-cycle","landmark":null,"hour":null}}
+{"input":"डाकघर के बगल में।","output":{"intent":"details","problem":null,"landmark":"डाकघर के बगल में","hour":null}}
+{"input":"Come sometime after lunch, maybe.","output":{"intent":"unknown","problem":null,"landmark":null,"hour":null}}
+{"input":"जलने की गंध आ रही है।","output":{"intent":"urgent","problem":"जलने की गंध","landmark":null,"hour":null}}
+{"input":"Actually, I will not be home.","output":{"intent":"absent","problem":null,"landmark":null,"hour":null}}
+{"input":"मुझे दोबारा फोन मत करना।","output":{"intent":"stop","problem":null,"landmark":null,"hour":null}}
+{"input":"Inspection ka charge kitna hai?","output":{"intent":"question","problem":null,"landmark":null,"hour":null}}
