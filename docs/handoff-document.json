@@ -1,0 +1,21 @@
+{
+  "_id": 34,
+  "session": "1ad4e5ff-ca01-4a19-9728-1ee405b4c59c",
+  "kind": "decision",
+  "payload": {
+    "field": "",
+    "reply": "An urgent appliance issue was reported. An operator will review it before dispatch.",
+    "visit": 3,
+    "action": "urgent",
+    "closed": true,
+    "misses": 0,
+    "source": "",
+    "command": "e80f6572-f06f-49b4-b9bc-2f2f39190144",
+    "details": {},
+    "handoff": true,
+    "unanswered": 0
+  },
+  "created": {
+    "$date": "2026-12-29T06:40:38.799Z"
+  }
+}
